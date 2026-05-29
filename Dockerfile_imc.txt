@@ -1,0 +1,19 @@
+#Welke versie? Python 3.8 of hoger nodig. PyTorch versie condaenv is 1.7
+FROM determinedai/environments:cuda-11.3-pytorch-1.12-tf-2.8-gpu-mpi-0.19.12
+#FROM determinedai/environments:cuda-11.2-pytorch-1.12-tf-2.7-gpu-mpi-0.19.12
+#FROM determinedai/environments:cuda-10.2-pytorch-1.7-tf-1.15-gpu-mpi-0.19.10
+#FROM determinedai/environments:cuda-11.1-pytorch-1.9-tf-2.4-gpu-mpi-0.19.10
+
+#requirements.txt toevoegen aan Docker environment
+COPY requirements_imc.txt /tmp/requirements_imc.txt
+#Update packages before use
+RUN apt-get update && apt-get install -y sudo
+
+#Packages voor nsganet
+RUN pip install pymoo==0.3.0
+RUN apt-get -y install git
+RUN pip install torchsummary
+
+#Packages voor Zigzag => kopieren van juiste zigzag req file naar nsganet
+RUN pip install -r /tmp/requirements_imc.txt
+

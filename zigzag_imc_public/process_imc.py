@@ -1,0 +1,20 @@
+import json
+import argparse
+
+def get_zigzag_imc_parameters(file_path):
+	file = open(file_path)
+	data = json.load(file)
+	operational_energy = data['outputs']['energy']['energy_total']
+	latency_computation = data['outputs']['latency']['computation']
+	latency_data_on = data['outputs']['latency']['data_onloading']
+	latency_data_off = data['outputs']['latency']['data_offloading']
+	latency_total = latency_computation + latency_data_on + latency_data_off
+	return operational_energy, latency_total
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--path', type=str)
+    args = parser.parse_args()
+    energy, latency = get_zigzag_imc_parameters(args.path)
+    print('Energy: ' + str(energy) + ' Latency: ' + str(latency))
+

@@ -1,0 +1,27 @@
+Model Initialization took 0.01 seconds
+Dummy Forward Pass took 0.04 seconds
+Actual MACs = 410.58 M
+Tiled MACs (Hardware Footprint) = 416.81 M
+Array Utilization Efficiency = 98.51%
+Genome = [[[array([12,  1]), array([5, 0])], [array([12,  1]), array([6, 0])], [array([6, 3]), array([3, 1])], [array([4, 4]), array([10,  1])], [array([5, 1]), array([4, 3])]], [[array([15,  0]), array([0, 0])], [array([9, 2]), array([4, 1])], [array([2, 0]), array([14,  2])], [array([1, 3]), array([2, 3])], [array([13,  4]), array([5, 3])]]]
+Architecture = Genotype(normal=[('pool_mixer_3x3', 1), ('dil_conv_3x3', 0), ('pool_mixer_3x3', 1), ('dil_conv_5x5', 0), ('dil_conv_5x5', 3), ('sep_conv_3x3', 1), ('sep_conv_5x5', 4), ('ffn_block_4x', 1), ('dil_conv_3x3', 1), ('sep_conv_5x5', 3)], normal_concat=[2, 5, 6], reduce=[('hydra_attn', 0), ('max_pool_3x3', 0), ('vanilla_vit', 2), ('sep_conv_5x5', 1), ('skip_connect', 0), ('linear_sra', 2), ('avg_pool_3x3', 3), ('skip_connect', 3), ('l1_attention', 4), ('dil_conv_3x3', 3)], reduce_concat=[5, 6])
+epoch 0 lr 0.0125 train_acc 1.5625 at 2026-03-31 10:16:40.538444
+epoch 1 lr 0.011306356214843423 train_acc 5.46875 at 2026-03-31 10:16:40.694529
+epoch 2 lr 0.008181356214843422 train_acc 5.46875 at 2026-03-31 10:16:40.849746
+epoch 3 lr 0.004318643785156579 train_acc 9.375 at 2026-03-31 10:16:41.005580
+epoch 4 lr 0.0011936437851565792 train_acc 9.114583333333334 at 2026-03-31 10:16:41.160328
+Calculating MOTE Landscape Term...
+step 0 valid_loss 4.3167724609375 at 2026-03-31 10:16:41.253540
+step 1 valid_loss 4.513387203216553 at 2026-03-31 10:16:41.341735
+step 2 valid_loss 4.573812007904053 at 2026-03-31 10:16:41.429044
+step 3 valid_loss 4.5990400314331055 at 2026-03-31 10:16:41.517424
+step 4 valid_loss 4.610921382904053 at 2026-03-31 10:16:41.605352
+step 5 valid_loss 4.6197919845581055 at 2026-03-31 10:16:41.693144
+step 6 valid_loss 4.6312665939331055 at 2026-03-31 10:16:41.780926
+step 7 valid_loss 4.6317548751831055 at 2026-03-31 10:16:41.868689
+step 8 valid_loss 4.636067867279053 at 2026-03-31 10:16:41.956334
+step 9 valid_loss 4.639892578125 at 2026-03-31 10:16:42.043502
+step 10 valid_loss 4.648274898529053 at 2026-03-31 10:16:42.131239
+PyTorch Training took: 0.03 minutes
+Speed Term = 139.5161, Landscape Term = 50.4210
+MOTE Score = 140.6063
